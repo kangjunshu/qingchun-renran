@@ -1,19 +1,19 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>青春荏苒 · 夏日广播剧场</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css">
 <body>
 <div id="art"><div id="plate"><svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg">
 <g class="eyes" fill="#e6a178"><path d="M1051 331L1078 317L1083 336L1056 343Z"/><path d="M1056 339q11 1 24-8" stroke="#362630" stroke-width="3" fill="none"/></g>
 <g class="eyes second" fill="#de9169"><path d="M1240 262L1278 263L1274 284L1241 283Z"/><path d="M1242 275q17 7 32 2" stroke="#502c2b" stroke-width="3" fill="none"/></g>
 <g fill="none" stroke-linecap="round"><path class="strand" d="M941 300Q985 202 1078 238Q1115 253 1124 299M941 300Q881 335 864 397" stroke="#253146" stroke-width="3"/><path class="strand" d="M1319 159Q1440 79 1483 213M1319 159Q1210 171 1206 277" stroke="#783a26" stroke-width="3"/></g>
 </svg></div></div>
-<div id="world"></div><div id="shade"></div><div id="motes"></div>
+<div id="world"></div><div id="stage" hidden></div><div id="shade"></div><div id="motes"></div>
 <header><div id="brand"><svg width="32" height="28" viewBox="0 0 40 32"><path d="M2 13L37 2 23 29 16 18 37 2 11 16Z" fill="white"/></svg> 夏日广播剧场</div><div id="controls"><button id="sound" aria-label="声音"><i></i><i></i><i></i><i></i><i></i></button><button id="menu" aria-label="菜单">☰</button></div></header>
 <main id="home"><div id="poster"><div class="over">FM &nbsp; 98.6 &nbsp; / &nbsp; 北 海 &nbsp; · &nbsp; 六 月</div><h1>青春荏苒</h1><p>那年夏天，有一句话，没能播出去。</p></div>
 <nav><button id="start">开始故事 <span>▶</span></button><button id="resume">继续收听</button><button id="album">回忆手册</button></nav></main>
 <section id="intro" hidden><div id="dial"><small>正在寻找信号</small><strong id="hz"></strong><div></div>北海 · 毕业前夜<br>我回来找一段没播出的录音。</div>
 <button id="walk" hidden>↑　向上滑动或点击前进</button><button id="hold" hidden>长按推门</button><button id="skip">跳过序幕 〉</button></section>
-<section id="novel" hidden><div id="chapter"></div><div id="options"></div><article id="box"><b id="who"></b><p id="words"></p><footer><button id="log">回看</button><button id="auto">自动</button><button id="hide">纯画面</button><button id="next">继续　▾</button></footer></article></section>
+<section id="novel" hidden><div id="chapter"></div><button id="action" hidden></button><div id="options"></div><article id="box"><b id="who"></b><p id="words"></p><footer><button id="log">回看</button><button id="auto">自动</button><button id="inspect">环视</button><button id="hide">纯画面</button><button id="next">继续　▾</button></footer></article></section>
 <div id="wipe"></div>
 <dialog id="panel"><button id="close" aria-label="关闭">×</button><div id="content"></div></dialog>
-<audio id="music" loop src="summer.mp3" preload="none"></audio><audio id="voice" src="test.mp3" preload="none"></audio>
-<script src="engine.js"></script><script src="campus.js"></script><script src="story.js"></script><script src="play.js"></script></body></html>
+<audio id="music" src="summer.mp3" preload="none"></audio><audio id="voice" src="test.mp3" preload="none"></audio>
+<script src="engine.js"></script><script src="walk.js"></script><script src="stage.js"></script><script src="novel.js"></script><script src="player.js"></script></body></html>
