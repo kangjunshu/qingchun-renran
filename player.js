@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),show=(id,b=true)=>$(id).hidden=!b
-let mx=0,my=0,pos=0,opening=0,landed=false,mode='home',stopScene,ctx,muted=false,auto=false,timer,type,seq=0,down=0,heard=false,idx=0,answers=[],lines=[],writing=false,lastPic=-1,holdAt=0
+let mx=0,my=0,pos=0,opening=0,landed=false,mode='home',stopScene,ctx,muted=false,auto=false,timer,type,seq=0,down=0,idx=0,answers=[],lines=[],writing=false,lastPic=-1,holdAt=0
 let save={},key='renran.directors.2'
 try{save=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{}}
@@ -7,7 +7,7 @@ show('resume',!!save.run)
 for(let i=0;i<52;i++){let e=document.createElement('i'),s=Math.random()*4+1;e.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;top:'+Math.random()*115+'%;animation-delay:-'+Math.random()*9+'s';$('motes').append(e)}
 function soundInit(){
  if(window.AudioContext){ctx??=new AudioContext();ctx.resume()}
- $('music').volume=.27;$('voice').volume=.65
+ $('music').volume=.27
 }
 function noise(d=.35){
  if(!ctx||muted)return
@@ -16,11 +16,11 @@ function noise(d=.35){
  n.buffer=b;g.gain.setValueAtTime(.55,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);n.connect(g).connect(ctx.destination);n.start()
 }
 function play(id){$(id).play().catch(()=>{})}
-$('sound').onclick=()=>{soundInit();muted=!muted;$('sound').classList.toggle('off',muted);$('music').muted=$('voice').muted=muted;if(!muted&&mode==='novel')play('music')}
+$('sound').onclick=()=>{soundInit();muted=!muted;$('sound').classList.toggle('off',muted);$('music').muted=muted;if(!muted&&mode==='novel')play('music')}
 function fx(name){$('wipe').className='';void $('wipe').offsetHeight;$('wipe').className=name;noise(.42)}
 function begin(){
  soundInit();mode='tune';show('home',false);show('intro');show('art',false);show('dial');show('walk',false);show('hold',false);show('skip');$('world').style.background='#092846';noise(2.3)
- pos=opening=holdAt=0;landed=heard=false;let now=performance.now()
+ pos=opening=holdAt=0;landed=false;let now=performance.now()
  function tune(t){
  if(mode!=='tune')return
  let dt=t-now;$('hz').textContent='FM '+(dt>1250?98.6:88+Math.random()*18).toFixed(1)
@@ -33,8 +33,6 @@ function begin(){
 function approach(t){
  if(mode!=='walk')return
  show('walk',landed&&pos<.999);show('hold',pos>=.999)
- if(pos>.56&&!heard){heard=true;$('voice').currentTime=0;play('voice')}
- if(heard)$('voice').volume=.21+Math.min(1,Math.max(0,(pos-.56)/.38))*.77
  if(holdAt){
  let a=Math.min(1,(t-holdAt)/950);$('hold').style.setProperty('--p',a*100+'%')
  if(a>=1){mode='enter';show('hold',false);show('skip',false);let start=t;noise(.7);play('music')
@@ -54,7 +52,7 @@ $('hold').onpointerdown=e=>{e.preventDefault();holdAt=performance.now()}
 addEventListener('pointerup',release);addEventListener('pointercancel',release)
 function clean(){
  signal++;press=0;busy=false;show('stage',false);show('action',false);stopBrowse();sc?.dispose();sc=null
- clearTimeout(timer);clearInterval(type);seq++;stopScene?.();stopScene=null;$('world').style.background='';$('voice').pause();release();show('intro',false);show('art');show('home',false);show('novel',false);show('box');$('panel').close()
+ clearTimeout(timer);clearInterval(type);seq++;stopScene?.();stopScene=null;$('world').style.background='';release();show('intro',false);show('art');show('home',false);show('novel',false);show('box');$('panel').close()
 }
 function launch(run){
  soundInit();clean();mode='novel';show('novel');play('music');idx=run?.idx||0;answers=run?.answers?.slice()||[];lines=story(answers);lastPic=-1;auto=false;render()
@@ -77,7 +75,6 @@ function render(){
  let l=lines[idx],old=lines[idx-1];clearTimeout(timer);clearInterval(type)
  signal++;taskDone=false;busy=false;press=0;show('action',false);actionValue=0
  changeShot(l,old);caption(l)
- if(l.text.startsWith('喂，喂。')){if($('voice').paused){$('voice').currentTime=0;play('voice')}}else $('voice').pause()
  $('who').textContent=l.who;$('words').textContent='';$('options').replaceChildren();$('next').textContent=l.end?'结局　✧':l.task?'操作道具':l.opts?'请选择':'继续　▾';$('auto').textContent=auto?'停止':'自动'
  let j=0;writing=true;type=setInterval(()=>{if(++j>=l.text.length)finish();else $('words').textContent=l.text.slice(0,j)},34)
  save.run={idx,answers:answers.slice()};save.seen??={};save.seen[l.ch]??={idx,answers:answers.slice()}
@@ -156,7 +153,6 @@ function completeTask(){
  if(id==='shutter'){fx('flash');tone(200,.1)}
  if(id==='record')ocean()
  if(id==='tray')tone(570,.41)
- if(id==='play'){$('voice').currentTime=0;$('voice').volume=.92;play('voice')}
  setTimeout(()=>{if(c!==signal)return;busy=false;taskDone=true;idx++;render()},id==='play'?480:id==='tray'||id==='bell'?1160:750)
 }
 function pressTask(y){
@@ -222,6 +218,6 @@ function album(){
  let p=document.createElement('p');p.textContent=ends.map(s=>save.ends?.[s]?'✦ '+s:'◇ 未解锁').join('　');$('content').append(p)
 }
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){clearTimeout(timer);$('music').pause();$('voice').pause()}
+ if(document.hidden){clearTimeout(timer);$('music').pause()}
  else if(mode==='novel'){play('music');if(!writing)later()}
 })
